@@ -1,0 +1,56 @@
+/* Lumos picture cards 1.2.0 (with kit 1.8.1's kit.css, loaded before this). Big picture cards with the house navy
+   outline and subtle contact shadow; a picked card lifts and glows sun-gold; a card that needs another look wobbles once,
+   never a red cross. Cards wrap labels cleanly inside their border and use --theme-btn (never generic purple). */
+.cardboard { gap: .5rem; width: 100%; }
+.cards, .slots, .bins { display: flex; flex-wrap: wrap; gap: .65rem; justify-content: center; align-items: flex-start; }
+svg.pcard { width: clamp(64px, min(18cqw, 23cqh), 156px); height: auto; cursor: pointer; transition: transform .15s ease-out; overflow: hidden;
+  filter: drop-shadow(0 3px 0 rgba(27, 31, 59, .24)); }
+svg.pcard .bg { fill: #fffdf7; stroke: var(--ink); stroke-width: 4; }
+svg.pcard .word { font-size: 14px; font-weight: 800; text-anchor: middle; fill: var(--ink); }
+svg.pcard .word.wrapped { font-size: 10.5px; }
+svg.pcard .glyph, .scene .glyph { font-weight: 800; text-anchor: middle; dominant-baseline: central; font-family: system-ui, sans-serif; }
+svg.pcard .ink { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+svg.pcard.on, svg.pcard.held { transform: translateY(-6px) scale(1.04); }
+svg.pcard.on .bg, svg.pcard.held .bg { fill: var(--sun-soft); stroke: var(--sun); stroke-width: 7; }
+svg.pcard.out { opacity: .28; pointer-events: none; }
+svg.pcard.empty { cursor: default; filter: none; }
+svg.pcard.empty .bg { fill: rgba(255, 248, 236, .92); stroke: var(--ink); stroke-dasharray: 8 6; }
+svg.pcard.empty .word { font-size: 40px; fill: #4e4a72; }
+.slots svg.pcard { width: clamp(62px, min(14cqw, 19cqh), 126px); }
+.slots:has(> :nth-child(9)) { gap: .3rem; }
+.slots:has(> :nth-child(9)) svg.pcard { width: clamp(44px, min(7.6cqw, 10.5cqh), 66px); }
+svg.pcard.placed .bg { fill: var(--leaf-soft); }
+svg.pcard.small { width: 52px; }
+svg.thumb { width: 40px; height: 40px; flex: none; pointer-events: none; filter: none; }
+svg.pcard.nope { animation: wobble .36s ease-in-out; }
+svg.pcard.hint .bg { stroke: var(--sun); stroke-width: 8; animation: pulse .7s ease-in-out infinite alternate; }
+@keyframes wobble { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.bin { min-width: clamp(124px, 26cqw, 224px); min-height: 112px; padding: .45rem; border: 4px dashed var(--ink); border-radius: 22px;
+  background: rgba(255, 248, 236, .92); color: var(--ink); box-shadow: 0 4px 0 rgba(27, 31, 59, .22);
+  cursor: pointer; display: flex; flex-direction: column; gap: .3rem; align-items: center; }
+.binhead { display: flex; align-items: center; gap: .3rem; font-weight: 800; font-size: 1.1rem; pointer-events: none; }
+.inbin { display: flex; flex-wrap: wrap; gap: .25rem; justify-content: center; }
+/* the buttons twin */
+.twin, .steps { width: 100%; }
+.twin { gap: .5rem; justify-content: center; grid-template-columns: repeat(auto-fit, minmax(150px, max-content)); }
+.twin.sort { grid-template-columns: 1fr; }
+.pickbtn { display: inline-flex; align-items: center; gap: .4rem; }
+.pickbtn[aria-pressed="true"], .sortrow button[aria-pressed="true"] { background: var(--theme-btn); color: var(--theme-btn-text); border-color: var(--ink); }
+.sortrow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; justify-content: center; }
+.rowname { display: inline-flex; align-items: center; gap: .3rem; font-weight: 800; min-width: 9ch; }
+.steps { list-style: none; margin: 0; padding: 0; gap: .3rem; grid-template-columns: repeat(auto-fit, minmax(120px, max-content)); justify-content: center; }
+/* a game's scene above the cards — Workstream H: bigger play surfaces seated on the world */
+.scene { display: flex; justify-content: center; align-items: center; flex-basis: 100%; }
+.scene > svg { width: min(94cqw, 600px); max-height: clamp(130px, 34cqh, 290px); height: auto; filter: drop-shadow(0 6px 10px rgba(27, 31, 59, .28)); }
+.scene > svg.board { width: clamp(220px, 46cqh, 380px); max-height: clamp(220px, 46cqh, 380px); }
+@container (max-height: 520px) { .scene > svg.board { width: clamp(150px, 32cqh, 380px); max-height: clamp(150px, 32cqh, 380px); } } /* 1.5.0: a phone keeps the cards on screen; the board is only looked at */
+.scene > svg.show { width: auto; height: clamp(96px, 24cqh, 185px); } /* a word card on its own */
+.scene .ink { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+/* Bigger comic-strip panels, push-pull action cards, and clear wrong-card flash (no points) */
+.big-cards svg.pcard { width: clamp(106px, min(26cqw, 33cqh), 205px); }
+.big-cards .slots svg.pcard { width: clamp(90px, min(22cqw, 26cqh), 160px); }
+.cardwrap { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.pickrow { display: inline-flex; align-items: center; gap: .35rem; }
+.listen-btn { min-width: 48px; min-height: 44px; padding: 0 .65rem; font-size: 1.25rem; border-radius: 14px; }
+svg.pcard.nope .bg { fill: #ffe3d1; stroke: #c2410c; stroke-width: 6; }
+@media (prefers-reduced-motion: reduce) { svg.pcard, svg.pcard.nope, svg.pcard.hint .bg { animation: none; transition: none; } }
